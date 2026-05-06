@@ -57,7 +57,7 @@ app.post("/api/generate", async (req, res) => {
     if (!response.ok) {
       const err = await response.text();
       console.error("API error:", err);
-      return res.status(500).json({ error: "AI 生成失败，请稍后重试" });
+      return res.status(500).json({ error: "AI 生成失败", detail: err.slice(0, 200) });
     }
 
     const data = await response.json();
