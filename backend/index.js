@@ -1,13 +1,19 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import { fileURLToPath } from "url";
+import { dirname, join } from "path";
 import { SYSTEM_PROMPT } from "./prompt.js";
 
+const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
 app.use(cors());
 app.use(express.json());
 
 const PORT = process.env.PORT || 3001;
+
+// 静态文件：前端打包产物
+app.use(express.static(join(__dirname, "public")));
 
 function buildUserPrompt(answers) {
   return [
@@ -15,7 +21,7 @@ function buildUserPrompt(answers) {
     `口味偏好：${answers.preference || "中西混合，不要太油腻"}`,
     `已有食材：${answers.ingredients || "无"}`,
     `已有调料：${answers.seasonings || "盐、生抽、料酒"}`,
-    `已有工具：${answers.tools || "电磁炉、炒锅、汤锅、电饭煲、微波炉"}`,
+    `已有工具：${Array.isArray(answers.tools) ? answers.tools.join("、") : (answers.tools || "电磁炉、炒锅、电饭煲、微波炉")}`,
     `已有分装容器：${answers.containers || "玻璃饭盒 × 2"}`,
     `厨艺水平：${answers.skill || "2"}/5`,
     `需要天数：${answers.days || "5"} 天午餐 + ${answers.days || "5"} 天晚餐`,
@@ -76,6 +82,11 @@ app.get("/api/health", (_req, res) => {
   res.json({ ok: true });
 });
 
+// SPA fallback: 非 /api 的请求返回 index.html
+app.get("*", (_req, res) => {
+  res.sendFile(join(__dirname, "public", "index.html"));
+});
+
 app.listen(PORT, () => {
-  console.log(`备备后端已启动: http://localhost:${PORT}`);
+  console.log(`备备已启动: http://localhost:${PORT}`);
 });
