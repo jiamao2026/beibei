@@ -1,0 +1,9 @@
+{
+  "name": "beibei",
+  "private": true,
+  "scripts": {
+    "dev": "node backend/index.js & cd frontend && npx vite --host",
+    "backend": "node backend/index.js",
+    "frontend": "cd frontend && npx vite --host"
+  }
+}

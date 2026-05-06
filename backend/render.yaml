@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: beibei-api
+    env: node
+    buildCommand: npm install
+    startCommand: node index.js
+    envVars:
+      - key: ANTHROPIC_AUTH_TOKEN
+        value: sk-4d49f27a38aa4d0fb228e9c8fb4465c6
+      - key: ANTHROPIC_MODEL
+        value: deepseek-v4-pro
